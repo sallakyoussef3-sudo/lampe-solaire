@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions | Lampe Solaire</title>
+<meta name="description" content="Conditions de la page de présentation de la lampe LED solaire à détecteur de mouvement.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0E2A4F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(manrope-latin-var.woff2) format('woff2')}
+[hidden]{display:none!important}
+i[class*="ph-"]{display:inline-block;font-style:normal;line-height:1;vertical-align:middle}
+i[class*="ph-"]::before{content:"";display:block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.ph-sun{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M12%202v2.5M12%2019.5V22M2%2012h2.5M19.5%2012H22M4.9%204.9l1.8%201.8M17.3%2017.3l1.8%201.8M19.1%204.9l-1.8%201.8M6.7%2017.3l-1.8%201.8%27%2F%3E%3C%2Fsvg%3E")}
+.ph-caret-left{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M15%205.5%208.5%2012%2015%2018.5%27%2F%3E%3C%2Fsvg%3E")}
+:root{
+  --bg:#0E2A4F;--surface:#0A1F3D;--surface-2:#153B68;--surface-3:#1F4F8A;
+  --line:rgba(255,255,255,.12);--line-strong:rgba(255,255,255,.24);
+  --text:#FDF6E7;--text-soft:#D3E2F4;--muted:#A7BEDB;
+  --gold:#F5B63F;--gold-bright:#FFD27A;--ink:#102341;
+  --s-25:2px;--s-50:4px;--s-75:8px;--s-100:12px;--s-200:16px;--s-300:24px;--s-400:32px;--s-500:40px;--s-600:48px;--s-700:64px;--s-800:80px;--s-900:96px;
+  --r-4:4px;--r-8:8px;--r-12:12px;--r-16:16px;--r-24:24px;--r-full:999px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#07162B}
+body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased;overflow-x:hidden;border-inline:1px solid var(--line);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+h1,h2,p,ul{margin:0}
+h1,h2{font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+ul{padding:0;list-style:none}
+::selection{background:var(--gold);color:var(--ink)}
+.heading-3{font-size:24px;line-height:32px;font-weight:600}
+.heading-6{font-size:20px;line-height:28px;font-weight:600}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-5{font-size:14px;line-height:20px;font-weight:500}
+.caption-1{font-size:14px;line-height:20px;font-weight:500}
+.caption-2{font-size:14px;line-height:20px;font-weight:400}
+.soft{color:var(--text-soft)}
+.muted{color:var(--muted)}
+.gold{color:var(--gold-bright)}
+.skip{position:absolute;top:-48px;left:var(--s-200);background:var(--gold);color:var(--ink);padding:var(--s-75) var(--s-200);border-radius:var(--r-8);z-index:100;transition:top .3s var(--ease)}
+.skip:focus{top:var(--s-100)}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;border-radius:var(--r-4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-75);padding:var(--s-75) var(--s-200);border-radius:var(--r-12);border:0;cursor:pointer;text-align:center;min-height:40px;transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
+.btn i{font-size:20px;line-height:1}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-bright)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line-strong)}
+.btn-ghost:hover{background:var(--surface-3)}
+.btn-sm{padding:var(--s-50) var(--s-100);min-height:36px;border-radius:var(--r-8);font-size:14px;line-height:20px;font-weight:600}
+.btn-md{font-size:16px;line-height:24px;font-weight:600}
+.top{position:sticky;top:0;z-index:10;background:rgba(10,31,61,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.top-inner{width:100%;max-width:520px;margin-inline:auto;padding:var(--s-200) var(--s-300);display:flex;align-items:center;justify-content:space-between;gap:var(--s-200)}
+.brand{display:flex;align-items:center;gap:var(--s-75);white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-12);background:var(--gold);color:var(--ink);font-size:20px}
+.brand-name{display:flex;flex-direction:column;line-height:1}
+.brand-name strong{font-size:16px;line-height:24px;font-weight:600}
+.brand-name span{font-size:12px;line-height:16px;color:var(--muted);letter-spacing:.04em}
+.page{padding:var(--s-500) 0 var(--s-700);flex:1}
+.container{width:100%;max-width:520px;margin-inline:auto;padding-inline:var(--s-300)}
+.card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-24);padding:var(--s-400) var(--s-300)}
+.eyebrow{display:inline-block;margin-bottom:var(--s-100);color:var(--gold-bright);letter-spacing:.02em}
+.card h1{margin-bottom:var(--s-200)}
+.card h2{margin-top:var(--s-400);margin-bottom:var(--s-100)}
+.card p+p{margin-top:var(--s-100)}
+.card ul{display:grid;gap:var(--s-75);margin-top:var(--s-100)}
+.card ul li{position:relative;padding-left:var(--s-200);color:var(--text-soft)}
+.card ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:var(--r-full);background:var(--gold)}
+.card a:not(.btn){color:var(--gold-bright);text-decoration:underline;text-underline-offset:2px}
+.card a:not(.btn):hover{color:#fff}
+.card strong{color:var(--text)}
+.toc{display:flex;flex-wrap:wrap;gap:var(--s-75);margin-top:var(--s-300)}
+.toc a{display:inline-flex;align-items:center;padding:var(--s-50) var(--s-100);border-radius:var(--r-full);background:var(--surface);border:1px solid var(--line);color:var(--text-soft)!important;text-decoration:none!important;transition:border-color .3s var(--ease),color .3s var(--ease)}
+.toc a:hover{border-color:var(--line-strong);color:var(--text)!important}
+.price-row{display:flex;align-items:baseline;gap:var(--s-100);margin-top:var(--s-100);padding:var(--s-200);border-radius:var(--r-12);background:var(--surface);border:1px solid var(--line)}
+.price-row strong{font-size:24px;line-height:32px;font-weight:600;color:var(--gold-bright)}
+.foot{margin-top:var(--s-400);padding-top:var(--s-300);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s-200);align-items:flex-start}
+.foot-note{color:var(--muted)}
+.site-foot{border-top:1px solid var(--line);background:var(--surface)}
+.site-foot-inner{width:100%;max-width:520px;margin-inline:auto;padding:var(--s-300);display:flex;flex-direction:column;gap:var(--s-100);color:var(--muted)}
+.site-foot a{color:var(--text-soft)}
+.site-foot a:hover{color:var(--text)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip body-5" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html" aria-label="Lampe Solaire, retour à la page de présentation">
+      <span class="brand-mark" aria-hidden="true"><i class="ph ph-sun"></i></span>
+      <span class="brand-name"><strong>Lampe Solaire</strong><span>LED · DÉTECTEUR</span></span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="index.html"><i class="ph ph-caret-left" aria-hidden="true"></i>Retour à la page</a>
+  </div>
+</header>
+
+<main id="contenu" class="page">
+  <div class="container">
+    <article class="card">
+      <p class="eyebrow caption-1">Informations légales</p>
+      <h1 class="heading-3">Conditions</h1>
+      <p class="body-3 soft">Cette page présente la lampe LED solaire à détecteur de mouvement au prix de 21 500 F CFA l'unité, avec livraison gratuite au Togo et paiement à la livraison.</p>
+
+      <div class="price-row">
+        <strong>21 500 F CFA</strong>
+        <span class="caption-1 muted">Prix par lampe · Paiement à la livraison</span>
+      </div>
+
+      <nav class="toc caption-2" aria-label="Sommaire">
+        <a href="#commande">Commande et livraison</a>
+        <a href="#prix">Prix et paiement</a>
+        <a href="#burkina">Burkina Faso</a>
+        <a href="#images">Images et informations</a>
+        <a href="#donnees">Données personnelles</a>
+      </nav>
+
+      <h2 class="heading-6" id="commande">Commande et livraison</h2>
+      <p class="body-3 soft">La commande est enregistrée depuis le formulaire de cette page, puis transmise à notre partenaire Cod In Africa, qui assure la confirmation par téléphone, l'expédition et la livraison. Notre équipe vous appelle pour confirmer votre adresse avant l'envoi. La disponibilité du produit dépend de leur stock.</p>
+      <ul class="body-3">
+        <li>Commandez avec votre nom complet, un numéro de téléphone joignable et votre adresse complète.</li>
+        <li>Vous choisissez votre pays de livraison (Togo ou Burkina Faso) et la quantité dans le formulaire. L'indicatif téléphonique du pays choisi (+228 ou +226) est ajouté automatiquement devant votre numéro.</li>
+        <li>Vous ne payez rien sur cette page : le paiement se fait à la réception de la lampe.</li>
+      </ul>
+
+      <h2 class="heading-6" id="prix">Prix et paiement</h2>
+      <p class="body-3 soft">Le prix affiché est de <strong>21 500 F CFA par lampe</strong>, en francs CFA (XOF), la monnaie utilisée au Togo comme au Burkina Faso. Si vous choisissez plusieurs lampes, le total affiché dans le formulaire est la quantité multipliée par 21 500 F CFA. La livraison est gratuite au Togo. Le paiement se fait à la livraison, au moment de la réception de la lampe, auprès du livreur.</p>
+
+      <h2 class="heading-6" id="burkina">Burkina Faso</h2>
+      <p class="body-3 soft">La commande est également possible au Burkina Faso. Dans le formulaire de commande, choisissez votre pays avant d'entrer votre numéro de téléphone : aucun pays n'est présélectionné. Si vous ne choisissez pas de pays, le formulaire revient sur les deux boutons de pays pour que vous puissiez faire votre choix. Notre équipe vous appelle pour confirmer les conditions de livraison avant l'envoi.</p>
+
+      <h2 class="heading-6" id="images">Images et informations</h2>
+      <p class="body-3 soft">Les images et les caractéristiques présentées sont fournies par le partenaire et sont non contractuelles. Elles peuvent évoluer sans préavis. Les durées annoncées, comme l'autonomie jusqu'à 24H et la durée de vie de 35 000 heures ou plus, sont celles communiquées par le fabricant.</p>
+
+      <h2 class="heading-6" id="donnees">Données personnelles</h2>
+      <p class="body-3 soft">Les informations saisies dans le formulaire servent uniquement à traiter et livrer votre commande. Le détail est décrit dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+      <div class="foot">
+        <p class="foot-note caption-2">Dernière mise à jour : 21 décembre 2026.</p>
+        <a class="btn btn-gold btn-md" href="index.html"><i class="ph ph-caret-left" aria-hidden="true"></i>Retour à la page</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner caption-2">
+    <p>© 2026 Lampe Solaire. Tous droits réservés.</p>
+    <p><a href="conditions.html">Conditions</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  </div>
+</footer>
+</body>
+</html>
