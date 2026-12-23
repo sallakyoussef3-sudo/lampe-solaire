@@ -176,19 +176,28 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-frame{position:relative;border-radius:var(--r-24);overflow:hidden;background:var(--surface-2);border:1px solid rgba(245,182,63,.28);box-shadow:0 24px 64px rgba(3,12,26,.5),0 0 0 1px rgba(245,182,63,.1)}
 .hero-frame img{width:100%;height:auto}
 .hero-badge{position:absolute;top:var(--s-200);left:var(--s-200);display:inline-flex;align-items:center;gap:var(--s-75);background:rgba(7,22,43,.82);border:1px solid var(--line-strong);backdrop-filter:blur(10px);padding:var(--s-50) var(--s-100);border-radius:var(--r-full);color:var(--gold-bright)}
-.hero-float{position:absolute;bottom:var(--s-200);right:var(--s-200);display:flex;align-items:center;gap:var(--s-100);background:rgba(7,22,43,.86);border:1px solid var(--line-strong);backdrop-filter:blur(10px);padding:var(--s-100);padding-inline-end:var(--s-200);border-radius:var(--r-16);max-width:calc(100% - 32px)}
-.hero-float i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--r-12);background:var(--green-soft);color:var(--green);font-size:22px}
-/* Lamp: night frame, lights up when the page moves */
-.hero-frame.lamp{background:#071A33;padding:var(--s-400) var(--s-200) var(--s-600);transition:border-color .8s var(--ease),box-shadow .8s var(--ease)}
+.hero-price{position:absolute;left:50%;bottom:var(--s-200);transform:translateX(-50%);display:inline-flex;align-items:baseline;gap:var(--s-75);white-space:nowrap;padding:var(--s-75) var(--s-200);border-radius:var(--r-full);background:var(--gold);color:var(--ink);border:1px solid var(--gold-bright);box-shadow:0 8px 24px rgba(3,12,26,.28)}
+/* Lamp: bright studio frame, lights up when the page moves */
+.hero-frame.lamp{background:#EEF3F9;padding:var(--s-400) var(--s-200) var(--s-600);transition:border-color .8s var(--ease),box-shadow .8s var(--ease),background-color .8s var(--ease)}
 .lamp-stage{position:relative;width:100%}
-.lamp-stage picture img{width:100%;height:auto;filter:brightness(.72) saturate(.7);transition:filter .8s var(--ease)}
-.lamp-glow{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .9s var(--ease)}
-.hero-frame.lamp.is-lit{border-color:#8A6A2A;box-shadow:0 0 0 1px rgba(255,210,122,.24),0 18px 48px rgba(245,182,63,.3),0 24px 64px rgba(3,12,26,.5)}
+.lamp-stage picture img{width:100%;height:auto;filter:brightness(.8) saturate(.8);transition:filter .8s var(--ease)}
+.lamp-glow{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .9s var(--ease);mix-blend-mode:multiply}
+.hero-frame.lamp.is-lit{border-color:var(--gold);box-shadow:0 0 0 1px rgba(245,182,63,.45),0 18px 48px rgba(245,182,63,.24),0 24px 64px rgba(3,12,26,.5)}
 .hero-frame.lamp.is-lit .lamp-stage picture img{filter:none}
 .hero-frame.lamp.is-lit .lamp-glow{opacity:1;animation:lampOn .9s var(--ease) both}
 .hero-frame.lamp.is-active .lamp-glow{filter:brightness(1.14)}
 .lamp-hint{display:flex;align-items:center;justify-content:center;gap:var(--s-50);margin-top:var(--s-100);color:var(--muted);transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s}
 .hero-frame.is-lit ~ .lamp-hint{opacity:0;visibility:hidden;transform:translateY(var(--s-75))}
+.hero-mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-75);margin-top:var(--s-100)}
+.hero-shot{position:relative;display:block;width:100%;margin:0;padding:0;font:inherit;color:inherit;text-align:left;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--r-16);overflow:hidden;cursor:zoom-in;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+.hero-shot picture{display:block}
+.hero-shot img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .6s var(--ease)}
+.hero-shot:hover{transform:translateY(-2px);border-color:var(--gold)}
+.hero-shot:hover img{transform:scale(1.04)}
+.hero-shot:active{transform:scale(.98)}
+.hero-shot--wide{grid-column:1/-1}
+.hero-shot--wide img{aspect-ratio:920/357}
+.hero-shot-chip{position:absolute;left:var(--s-75);bottom:var(--s-75);display:inline-flex;align-items:center;gap:var(--s-50);padding:var(--s-25) var(--s-75);border-radius:var(--r-full);background:rgba(7,22,43,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--text)}
 @keyframes lampOn{0%{opacity:0}18%{opacity:1}32%{opacity:.35}48%{opacity:1}62%{opacity:.55}100%{opacity:1}}
 
 /* ===== Trust strip ===== */
@@ -570,6 +579,7 @@ src="https://www.facebook.com/tr?id=3049235242094395&ev=PageView&noscript=1"
       </div>
       <div class="hero-media">
         <div class="hero-frame lamp" id="lampCard">
+          <span class="hero-badge caption-1"><i class="ph ph-seal-check" aria-hidden="true"></i> IP65 · Toutes saisons</span>
           <div class="lamp-stage">
             <picture>
               <source srcset="produit-cut.webp" type="image/webp">
@@ -577,12 +587,26 @@ src="https://www.facebook.com/tr?id=3049235242094395&ev=PageView&noscript=1"
             </picture>
             <img class="lamp-glow" src="produit-glow.webp" width="767" height="660" alt="" aria-hidden="true" decoding="async">
           </div>
+          <p class="hero-price"><strong class="title-2">21 500 F CFA</strong><span class="caption-4">Paiement à la livraison</span></p>
         </div>
         <p class="lamp-hint caption-4" aria-hidden="true"><i class="ph ph-caret-down"></i> Faites défiler : elle s'allume</p>
-        <span class="hero-badge caption-1"><i class="ph ph-seal-check" aria-hidden="true"></i> IP65 · Toutes saisons</span>
-        <div class="hero-float">
-          <i class="ph ph-sun" aria-hidden="true"></i>
-          <span class="body-5">Énergie solaire intégrée<br><span class="caption-5 muted">Sans câble ni prise</span></span>
+        <div class="hero-mosaic">
+          <button class="hero-shot" type="button" data-full="pluie.jpg" data-caption="Fixée sur un mur de briques, elle reste dehors sous la pluie (IP65).">
+            <picture><source srcset="pluie.webp" type="image/webp"><img src="pluie.jpg" width="645" height="410" alt="Lampe LED solaire fixée sur un mur de briques sous la pluie" decoding="async"></picture>
+            <span class="hero-shot-chip caption-4">Mur extérieur</span>
+          </button>
+          <button class="hero-shot" type="button" data-full="maison.jpg" data-caption="Fixée entre deux fenêtres, sans aucun câble.">
+            <picture><source srcset="maison.webp" type="image/webp"><img src="maison.jpg" width="331" height="320" alt="Lampe solaire murale installée sur la façade d'une maison contemporaine" decoding="async"></picture>
+            <span class="hero-shot-chip caption-4">Façade</span>
+          </button>
+          <button class="hero-shot" type="button" data-full="garage.jpg" data-caption="Sur le mur du garage, elle s'allume à chaque passage.">
+            <picture><source srcset="garage.webp" type="image/webp"><img src="garage.jpg" width="326" height="440" alt="Lampe solaire murale éclairant l'entrée d'un garage" decoding="async"></picture>
+            <span class="hero-shot-chip caption-4">Garage</span>
+          </button>
+          <button class="hero-shot hero-shot--wide" type="button" data-full="nuit-maison.jpg" data-caption="La nuit, elle éclaire toute la cour dès qu'une présence approche.">
+            <picture><source srcset="nuit-maison.webp" type="image/webp"><img src="nuit-maison.jpg" width="920" height="357" alt="Maison éclairée la nuit par des lampes solaires murales, une famille rentre par le chemin" decoding="async"></picture>
+            <span class="hero-shot-chip caption-4">La nuit</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1312,7 +1336,7 @@ src="https://www.facebook.com/tr?id=3049235242094395&ev=PageView&noscript=1"
   }
 
   /* ===== Gallery lightbox ===== */
-  var galleryButtons = $$('.ba-card');
+  var galleryButtons = $$('.ba-card, .hero-shot');
   var lightbox = $('#lightbox'), lbImg = $('#lightboxImg'), lbCap = $('#lightboxCap'), lbCount = $('#lightboxCount');
   var lbIndex = 0;
   function showImage(index){
