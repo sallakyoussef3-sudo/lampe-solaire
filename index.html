@@ -654,8 +654,8 @@ src="https://www.facebook.com/tr?id=3049235242094395&ev=PageView&noscript=1"
                 <span class="error" id="eCity" aria-live="polite"></span>
               </div>
               <div class="field field-full" id="wAddress">
-                <label for="fAddress" class="body-5">Quartier et adresse</label>
-                <input id="fAddress" name="address" type="text" autocomplete="street-address" placeholder="Ex. Quartier Bè, rue 12, maison bleue" maxlength="200" aria-describedby="eAddress" required>
+                <label for="fAddress" class="body-5">Quartier et adresse (optionnel)</label>
+                <input id="fAddress" name="address" type="text" autocomplete="street-address" placeholder="Ex. Quartier Bè, rue 12, maison bleue" maxlength="200" aria-describedby="eAddress">
                 <span class="error" id="eAddress" aria-live="polite"></span>
               </div>
             </div>
@@ -1535,9 +1535,7 @@ src="https://www.facebook.com/tr?id=3049235242094395&ev=PageView&noscript=1"
     if (city.length < 2) { setError(fields.city, 'Entrez votre ville.'); ok = false; firstBad = firstBad || fields.city.input; }
     else setError(fields.city, '');
 
-    var addr = fields.address.input.value.replace(/\s+/g, ' ').trim();
-    if (addr.length < 4) { setError(fields.address, 'Entrez votre quartier et votre adresse.'); ok = false; firstBad = firstBad || fields.address.input; }
-    else setError(fields.address, '');
+    setError(fields.address, '');
 
     if (needCountry) {
       try { wCountry.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); } catch (err) { wCountry.scrollIntoView(); }
