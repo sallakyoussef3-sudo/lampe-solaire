@@ -1527,8 +1527,8 @@ src="https://www.facebook.com/tr?id=3049235242094395&ev=PageView&noscript=1"
     if (name.length < 3) { setError(fields.name, 'Entrez votre nom complet (3 caractères minimum).'); ok = false; firstBad = firstBad || fields.name.input; }
     else setError(fields.name, '');
 
-    var phone = normalizePhone(fields.phone.input.value.trim());
-    if (!/^\d{8}$/.test(phone)) { setError(fields.phone, 'Entrez un numéro valide à 8 chiffres, par exemple 90 12 34 56.'); ok = false; firstBad = firstBad || fields.phone.input; }
+    var phone = fields.phone.input.value.trim();
+    if (!phone) { setError(fields.phone, 'Entrez votre numéro de téléphone.'); ok = false; firstBad = firstBad || fields.phone.input; }
     else setError(fields.phone, '');
 
     var city = fields.city.input.value.replace(/\s+/g, ' ').trim();
