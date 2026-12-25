@@ -84,6 +84,16 @@ a,button,input,summary,textarea{-webkit-tap-highlight-color:transparent}
 .btn-md{min-height:48px}
 .btn-sm{min-height:40px}
 .btn-block{display:flex;width:100%}
+/* envoi en cours : spinner + jauge qui se remplit dans le bouton */
+.btn-loading{position:relative;overflow:hidden}
+.btn.is-loading .ic{display:none}
+.btn.is-loading::after{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid rgba(10,31,61,.28);border-top-color:currentColor;animation:btnSpin .8s linear infinite}
+.btn-load{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(10,31,61,.16);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+.btn-load>span{display:block;height:100%;width:0;background:var(--ink)}
+.btn.is-loading .btn-load{opacity:1}
+.btn.is-loading .btn-load>span{animation:btnFill 6s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes btnSpin{to{transform:rotate(360deg)}}
+@keyframes btnFill{from{width:0}to{width:88%}}
 .link-btn{display:block;width:100%;padding:8px;border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 /* ===== Hero ===== */
 .hero{padding:96px 16px 40px;text-align:center}
@@ -230,6 +240,8 @@ footer{padding:32px 16px 24px;border-top:1px solid var(--line);color:var(--muted
   .reveal,.tw{opacity:1;transition:none;transform:none}
   .btn,.mbar,.modal-card,.modal-backdrop,.copt,.qbtn,.phone,input,textarea,details summary .ic{transition:none}
   .country.attn{animation:none}
+  .btn.is-loading::after{animation:none;border-top-color:rgba(10,31,61,.28)}
+  .btn.is-loading .btn-load>span{animation:none;width:35%}
 }
 </style>
 <!-- Meta Pixel Code -->
@@ -344,7 +356,7 @@ fbq('track', 'PageView');
           <span class="caption-5 soft" id="sumDelivery">Selon votre pays</span>
         </div>
       </div>
-      <button class="btn btn-gold btn-lg btn-block button-lg" id="submitBtn" type="submit"><span id="submitTxt">Commander maintenant</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn-gold btn-lg btn-block button-lg btn-loading" id="submitBtn" type="submit" aria-busy="false"><span id="submitTxt">Commander maintenant</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg><span class="btn-load" aria-hidden="true"><span></span></span></button>
       <p class="terms caption-5">En confirmant votre commande, vous acceptez les <a href="conditions.html" target="_blank" rel="noopener">conditions de commande</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
       <details class="more">
         <summary class="body-5"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Ajouter une adresse ou une précision (optionnel)</summary>
@@ -748,6 +760,12 @@ var fields={
   address:{input:$('#fAddress'),wrap:$('#wAddress'),err:$('#eAddress')}
 };
 var submitBtn=$('#submitBtn'),submitTxt=$('#submitTxt');
+var MIN_SEND_MS=900;
+function setSubmitLoading(on){
+  submitBtn.classList.toggle('is-loading',on);
+  submitBtn.setAttribute('aria-busy',on?'true':'false');
+  submitTxt.textContent=on?'Envoi en cours…':'Commander maintenant';
+}
 function setError(f,msg){
   if(msg){f.wrap.classList.add('has-error');f.err.textContent=msg;f.input.setAttribute('aria-invalid','true');}
   else{f.wrap.classList.remove('has-error');f.err.textContent='';f.input.removeAttribute('aria-invalid');}
@@ -900,12 +918,17 @@ retryBtn.addEventListener('click',function(){
   submitting=true;
   retryBtn.disabled=true;
   retryBtn.textContent='Envoi en cours…';
+  retryBtn.classList.add('is-loading');
+  var started=Date.now();
   sendOrderToSheet(lastOrderData).then(function(ok){
-    submitting=false;
-    retryBtn.disabled=false;
-    retryBtn.textContent='Réessayer';
-    if(ok)finishSuccess(lastOrderData);
-    else modalDesc.textContent="La commande n'est toujours pas partie. Vérifiez votre connexion, puis réessayez.";
+    setTimeout(function(){
+      submitting=false;
+      retryBtn.disabled=false;
+      retryBtn.classList.remove('is-loading');
+      retryBtn.textContent='Réessayer';
+      if(ok)finishSuccess(lastOrderData);
+      else modalDesc.textContent="La commande n'est toujours pas partie. Vérifiez votre connexion, puis réessayez.";
+    },Math.max(0,MIN_SEND_MS-(Date.now()-started)));
   });
 });
 form.addEventListener('submit',function(e){
@@ -929,13 +952,16 @@ form.addEventListener('submit',function(e){
   data.eid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   submitting=true;
   submitBtn.disabled=true;
-  submitTxt.textContent='Envoi en cours…';
+  setSubmitLoading(true);
   try{localStorage.setItem(PENDING_KEY,JSON.stringify({data:data,at:Date.now()}));}catch(err){}
+  var started=Date.now();
   sendOrderToSheet(data).then(function(ok){
-    submitting=false;
-    submitBtn.disabled=false;
-    submitTxt.textContent='Commander maintenant';
-    if(ok)finishSuccess(data);else finishFailed(data);
+    setTimeout(function(){
+      submitting=false;
+      submitBtn.disabled=false;
+      setSubmitLoading(false);
+      if(ok)finishSuccess(data);else finishFailed(data);
+    },Math.max(0,MIN_SEND_MS-(Date.now()-started)));
   });
 });
 
